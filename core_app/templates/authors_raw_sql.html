@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Raw SQL Authors</title>
+</head>
+<body>
+    <h1>Authors with books having more than {{ min_reviews }} reviews</h1>
+
+    <form method="get">
+        <label for="min_reviews">Minimum reviews:</label>
+        <input type="number" name="min_reviews" id="min_reviews" value="{{ min_reviews }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>Author</th>
+            <th>Total books</th>
+        </tr>
+        {% for author in authors %}
+        <tr>
+            <td>{{ author.name }}</td>
+            <td>{{ author.total_books }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No data</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Import status</title>
+    {% if import_obj.status == "PENDING" or import_obj.status == "STARTED" %}
+    <meta http-equiv="refresh" content="3">
+    {% endif %}
+</head>
+<body>
+    <h1>Import task status</h1>
+
+    <p><strong>ID:</strong> {{ import_obj.id }}</p>
+    <p><strong>File:</strong> {{ import_obj.file.name }}</p>
+    <p><strong>User email:</strong> {{ import_obj.user_email }}</p>
+    <p><strong>Task ID:</strong> {{ import_obj.task_id }}</p>
+    <p><strong>Status:</strong> {{ import_obj.status }}</p>
+    <p><strong>Imported books:</strong> {{ import_obj.imported_count }}</p>
+    <p><strong>Created at:</strong> {{ import_obj.created_at }}</p>
+    <p><strong>Finished at:</strong> {{ import_obj.finished_at }}</p>
+
+    {% if import_obj.error_message %}
+        <p><strong>Error:</strong> {{ import_obj.error_message }}</p>
+    {% endif %}
+
+    <p>
+        <a href="{% url 'import_books' %}">Upload another file</a>
+    </p>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>List with books and authors</title>
+    <style>
+{
+    display: block !important;
+}
+</style>
+</head>
+<body>
+   <ol>
+{% for book in books %}
+    <li>
+        <strong>{{ book.title }}</strong> —
+        {{ book.author.name }}
+    </li>
+{% endfor %}
+</ol>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Working with Annotations and Aggregations</title>
+</head>
+<body>
+    <h1>Working with Annotations and Aggregations</h1>
+
+    <h2>1. Average rating of each author's books</h2>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>Author</th>
+            <th>Average rating</th>
+        </tr>
+        {% for author in authors %}
+        <tr>
+            <td>{{ author.name }}</td>
+            <td>
+                {% if author.avg_rating %}
+                    {{ author.avg_rating|floatformat:2 }}
+                {% else %}
+                    No ratings
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No data</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <h2>2. Number of reviews for each book</h2>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Number of reviews</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author.name }}</td>
+            <td>{{ book.quantity_of_review }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No data</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <h2>3. Books sorted by number of reviews and average rating</h2>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Number of reviews</th>
+            <th>Average rating</th>
+        </tr>
+        {% for book in sort_books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author.name }}</td>
+            <td>{{ book.quantity_of_review }}</td>
+            <td>
+                {% if book.avg_rating %}
+                    {{ book.avg_rating|floatformat:2 }}
+                {% else %}
+                    No ratings
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No data</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

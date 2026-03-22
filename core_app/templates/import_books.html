@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Import books</title>
+    {% if import_obj.status == "PENDING" or import_obj.status == "STARTED" %}
+        <meta http-equiv="refresh" content="3">
+    {% endif %}
+</head>
+<body>
+    <h1>Import books from CSV</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <p>
+            {{ form.file.label_tag }}
+            {{ form.file }}
+        </p>
+
+        <p>
+            {{ form.user_email.label_tag }}
+            {{ form.user_email }}
+        </p>
+
+        <button type="submit">Import CSV</button>
+    </form>
+
+    {% if form.errors %}
+        <div>
+            {{ form.errors }}
+        </div>
+    {% endif %}
+</body>
+</html>

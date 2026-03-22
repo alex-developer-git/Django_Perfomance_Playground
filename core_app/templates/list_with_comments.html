@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>List with comments </title>
+</head>
+<body>
+<h2>List with Books:Authors:Comments</h2>
+<ol>
+    {% for book in books %}
+        <li>
+            <strong>{{ book.title }} — {{ book.author.name }}</strong>
+            <ol>
+                {% for review in book.reviews.all %}
+                    <li>
+                        {{ review.comment }} — <strong>Rate:{{ review.rating }}</strong>
+                    </li>
+                {% empty %}
+                    <li>No reviews</li>
+                {% endfor %}
+            </ol>
+        </li>
+    {% endfor %}
+</ol>
+</body>
+</html>

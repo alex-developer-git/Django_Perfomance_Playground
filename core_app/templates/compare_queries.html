@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compare Queries</title>
+</head>
+<body>
+
+<h2>Without optimization</h2>
+<p>Time: {{ time_without|floatformat:3 }}</p>
+<p>Queries: {{ queries_without }}</p>
+<hr>
+<h2>With optimization</h2>
+<p>Time: {{ time_with|floatformat:3 }}</p>
+<p>Queries: {{ queries_with }}</p>
+
+</body>
+</html>
